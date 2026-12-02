@@ -2,24 +2,23 @@
 
 **One controlled network. Multiple attack patterns. Two optimization studies.**
 
-This repository accompanies our research on using network-flow data to study
-intrusion detection and attack classification. It documents a dataset collected
-in a controlled environment containing benign activity and traffic associated
-with web and network attacks.
+How well can a decision tree distinguish normal network activity from different
+kinds of attacks? We collected network traffic in a controlled environment and
+used it to explore that question in two studies. The first used the Slime Mould
+Algorithm (DT–SMA), and the second used Grey Wolf Optimization (DT–GWO).
 
-The dataset has supported two complementary studies: one explores
-**Decision Tree + Slime Mould Algorithm (DT–SMA)**, and the other investigates
-**Decision Tree + Grey Wolf Optimization (DT–GWO)**. Together, these studies
-examine how metaheuristic optimization can help tune a decision-tree
-classifier for network traffic analysis.
+## Download the dataset
 
-> **Research use:** The dataset is intended for studying flow-based intrusion
-> detection and attack classification. It is not a live threat feed or a
-> guarantee of performance on other networks.
+**[Browse and download the dataset on OneDrive](https://dituni-my.sharepoint.com/:f:/r/personal/ravi_shankar_jha_dituniversity_edu_in/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fravi%5Fshankar%5Fjha%5Fdituniversity%5Fedu%5Fin%2FDocuments%2FPhd%20Data%2FDATA%5FPreProcessed%2FMy%5Fdata%5FCICFlow%2FCIC%5Fflow%2FDataSet&share=cgq%5F%2DtOX910AR5uieBPJLb2tEgUDRw09ggxM7XSCf8zx55A8hg)**
+
+The dataset files are hosted on OneDrive because of their size. This README
+describes the collection and links to the studies that used it.
 
 ## What’s in the traffic?
 
-The collection includes benign activity and traffic associated with:
+CICFlowMeter was used to extract flow features from network captures. The
+collection covers benign activity and traffic associated with seven attack
+categories described in the papers:
 
 - Denial of Service (DoS)
 - Cross-Site Scripting (XSS)
@@ -29,57 +28,46 @@ The collection includes benign activity and traffic associated with:
 - Keylogger malware
 - Man-in-the-middle (MITM)
 
-Traffic was captured in a controlled network environment and processed into
-flow-level features for analysis. Check the accompanying data dictionary and
-metadata for the exact files, labels, and processing details.
+The OPSEARCH paper also reports a separate evaluation on the public CICIDS2017
+benchmark. The OneDrive link above points to our in-house dataset.
 
-## Why this dataset?
+## Start with your research question
 
-Public benchmarks are valuable, but they cannot represent every collection
-environment or research question. This dataset offers a documented,
-author-generated collection that can be used to explore classification
-methods on the traffic described in our studies.
+| If you want to study… | Start here |
+| --- | --- |
+| Binary intrusion detection | Check which labels represent benign and attack traffic. |
+| Multiclass attack classification | Check the labels for individual attack categories before combining files. |
+| Reproduction of the published experiments | Use the preprocessing, label mapping, and evaluation procedure described in the relevant paper. |
 
-The OPSEARCH study also evaluates CICIDS2017. That benchmark dataset is
-separate and is **not included** here.
+When reporting results, record the exact filenames you used and describe any
+changes you made to the data or labels.
 
-## Start here
+## Publications and citation
 
-1. Read the collection and preprocessing notes in `metadata/`.
-2. Check the feature and label definitions in `data_dictionary/`.
-3. Review the dataset files in `data/`.
-4. Cite the relevant publication if you use this dataset.
+Please cite the publication relevant to your use of the dataset.
 
-## Publications
-
-- **DT–SMA:** Jha, R. S., and Saini, H. “Meta-Heuristic Intrusion Detection:
+- **DT–SMA.** Jha, R. S., and Saini, H. “Meta-Heuristic Intrusion Detection:
   Slime Mould Optimization for Attack Classification in Network Traffic.”
   *2025 IEEE 17th International Conference on Computational Intelligence
-  and Communication Networks (CICN).*  
-  [https://doi.org/10.1109/CICN.2025.11367838](https://doi.org/10.1109/CICN.2025.11367838)
+  and Communication Networks (CICN).*
+  [DOI](https://doi.org/10.1109/CICN67655.2025.11367838)
 
-- **DT–GWO:** Jha, R. S., and Saini, H. “Meta-heuristic intrusion detection:
+- **DT–GWO.** Jha, R. S., and Saini, H. “Meta-heuristic intrusion detection:
   grey wolf optimization (GWO) for attack classification in network traffic.”
-  *OPSEARCH.*  
-  [https://doi.org/10.1007/s12597-026-01164-4](https://doi.org/10.1007/s12597-026-01164-4)
+  *OPSEARCH.*
+  [DOI](https://doi.org/10.1007/s12597-026-01164-4)
 
-## Building on this work
+## Next phase of the research
 
-This repository provides a documented starting point for further research
-on network traffic classification. Future studies may explore how these
-data and methods relate to broader questions such as unseen attacks,
-changing traffic patterns, and adaptive intrusion detection.
+The published studies provide a starting point for our work on advanced
+network traffic fingerprinting and the cold-start problem in intrusion
+detection. A question for the next phase is how an IDS handles traffic from
+attack families it did not encounter during training.
 
 ## Dataset use and license
 
-Use this dataset for research and education, subject to the license stated
-in this repository. **Add a license only after confirming you have the
-right to release the data under it.**
-
-Before publication, review the files for credentials, personal information,
-or network identifiers that should not be made public.
+For questions about dataset reuse or redistribution, contact the dataset author.
 
 ## Contact
 
-For questions about the dataset, contact the corresponding author listed in
-the publications.
+Ravi Shankar Jha · [ravishankarjha87@gmail.com](mailto:ravishankarjha87@gmail.com)
